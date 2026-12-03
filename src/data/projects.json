@@ -434,7 +434,7 @@
   {
     "slug": "study-app-mobile",
     "order": 3,
-    "kind": "venture",
+    "kind": "internship",
     "featured": true,
     "confidential": true,
     "title": {
@@ -447,11 +447,11 @@
     },
     "period": {
       "start": "2026-09",
-      "end": "2026-10"
+      "end": "2026-11"
     },
     "role": {
-      "en": "Own product venture · solo full-stack AI engineer — testing user reach and revenue",
-      "vi": "Sản phẩm cá nhân · phát triển độc lập để đánh giá nhu cầu người dùng và khả năng tạo doanh thu"
+      "en": "Built during my InspireUI internship · solo",
+      "vi": "Thực hiện trong kỳ thực tập tại InspireUI · một mình"
     },
     "repo": null,
     "tags": [
@@ -511,10 +511,10 @@
       },
       "limits": {
         "en": [
-          "The repository is private and the product name is withheld while it is being tested with users; usage and revenue results are not public."
+          "The repository is private and the product name is withheld; it was built during my InspireUI internship and has not yet been tested with real users."
         ],
         "vi": [
-          "Repo riêng tư và chưa công bố tên sản phẩm trong lúc thử với người dùng; số liệu sử dụng và doanh thu chưa công khai."
+          "Repo riêng tư và không công bố tên sản phẩm; ứng dụng được xây dựng trong kỳ thực tập tại InspireUI và chưa thử với người dùng thật."
         ]
       }
     },

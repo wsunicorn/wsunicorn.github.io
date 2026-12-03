@@ -134,16 +134,17 @@ const ed = profile.education[0];
   <section class="s" id="experience" style="padding-top:0">
     <div class="wrap">
       <div class="s-head"><div><span class="idx">02 /</span><h2>{t('exp_h')}</h2></div><p>{t('exp_p')}</p></div>
+      <div class="xp-stack">{profile.experience.map((e: any) => (
       <article class="xp">
         <header class="xp-head">
-          <div><h3>{tr(exp.role, lang)} · {exp.company}</h3><span class="xp-sub">{tr(exp.unit, lang)} · {tr(exp.location, lang)}</span></div>
-          <time>{ym(exp.start)} – {ym(exp.end)}</time>
+          <div><h3>{tr(e.role, lang)} · {e.company}</h3><span class="xp-sub">{tr(e.unit, lang)} · {tr(e.location, lang)}</span></div>
+          <time>{ym(e.start)} – {ym(e.end)}</time>
         </header>
-        <p class="xp-sum">{tr(exp.summary, lang)}</p>
-        <div class="xp-kpis">{exp.metrics.map((m: any) => <div class="kpi"><b>{m.value}</b><span>{tr(m.label, lang)}</span></div>)}</div>
-        <ul class="xp-list">{exp.bullets[lang].map((b: string) => <li>{b}</li>)}</ul>
-        <div class="xp-foot"><div class="stack">{exp.stack.map((s: string) => <span class="st">{s}</span>)}</div><span class="xp-nda">{t('exp_nda')}</span></div>
-      </article>
+        <p class="xp-sum">{tr(e.summary, lang)}</p>
+        <div class="xp-kpis">{e.metrics.map((m: any) => <div class="kpi"><b>{m.value}</b><span>{tr(m.label, lang)}</span></div>)}</div>
+        <ul class="xp-list">{e.bullets[lang].map((b: string) => <li>{b}</li>)}</ul>
+        <div class="xp-foot"><div class="stack">{e.stack.map((s: string) => <span class="st">{s}</span>)}</div>{e.project ? <a class="xp-nda" href={p(`/projects/${e.project}/`)}>{t('exp_case')} →</a> : null}<span class="xp-nda">{tr(e.note, lang)}</span></div>
+      </article>))}</div>
     </div>
   </section>
 

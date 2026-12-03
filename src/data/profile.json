@@ -6,8 +6,8 @@
     "signature": "Nglan"
   },
   "headline": {
-    "en": "AI Engineer · LLM Applications · RAG · AI Agents · LLMOps",
-    "vi": "Kỹ sư AI · Ứng dụng LLM · RAG · AI Agent · LLMOps"
+    "en": "AI/ML Engineer · LLMs & RAG · NLP · Computer Vision · Model training & fine-tuning",
+    "vi": "Kỹ sư AI/ML · LLM & RAG · NLP · Thị giác máy tính · Huấn luyện và tinh chỉnh mô hình"
   },
   "pitch": {
     "en": "I build LLM systems that can prove what they say — every answer cited, every change gated by evaluation.",
@@ -140,6 +140,10 @@
           }
         }
       ],
+      "note": {
+        "en": "Internal proof of concept · product and client names withheld under NDA",
+        "vi": "PoC nội bộ · không nêu tên sản phẩm và khách hàng theo thỏa thuận bảo mật"
+      },
       "stack": [
         "Python",
         "LLM structured output",
@@ -155,6 +159,85 @@
         "rag",
         "evaluation",
         "research"
+      ]
+    },
+    {
+      "id": "inspireui-intern",
+      "company": "InspireUI",
+      "role": {
+        "en": "Mobile AI Developer Intern",
+        "vi": "Thực tập sinh Mobile AI Developer"
+      },
+      "unit": {
+        "en": "Part-time · remote",
+        "vi": "Bán thời gian · làm từ xa"
+      },
+      "location": {
+        "en": "Ho Chi Minh City",
+        "vi": "TP. Hồ Chí Minh"
+      },
+      "start": "2026-09",
+      "end": "present",
+      "summary": {
+        "en": "An AI study app that answers only from the learner's own documents, with every answer citing its page; I designed and built it end to end.",
+        "vi": "Ứng dụng học tập dùng AI, chỉ trả lời dựa trên tài liệu của người học và luôn ghi rõ trang nguồn; tôi thiết kế và xây dựng toàn bộ."
+      },
+      "bullets": {
+        "en": [
+          "Built an AI study app on my own that answers only from the learner's documents and cites the page for every answer (RAG, PostgreSQL + pgvector, FastAPI).",
+          "Added a verification layer that checks each generated claim against its source; on 157 test questions, 99.5% of citations were correct.",
+          "Set up an evaluation gate that blocks a release when quality drops; the app refuses 96.4% of questions its documents cannot answer."
+        ],
+        "vi": [
+          "Tự xây dựng ứng dụng học tập dùng AI, chỉ trả lời dựa trên tài liệu của người học và ghi rõ trang nguồn (RAG, PostgreSQL + pgvector, FastAPI).",
+          "Bổ sung lớp kiểm chứng, đối chiếu từng nội dung mô hình tạo ra với nguồn; trên 157 câu hỏi kiểm thử, 99,5% trích dẫn chính xác.",
+          "Thiết lập cổng đánh giá chặn phát hành khi chất lượng giảm; ứng dụng từ chối đúng 96,4% câu hỏi mà tài liệu không có đáp án."
+        ]
+      },
+      "metrics": [
+        {
+          "value": "99.5%",
+          "label": {
+            "en": "citations correct on 157 test questions",
+            "vi": "trích dẫn chính xác trên 157 câu hỏi kiểm thử"
+          }
+        },
+        {
+          "value": "100%",
+          "label": {
+            "en": "right passage retrieved (recall@6)",
+            "vi": "tìm đúng đoạn chứa đáp án (recall@6)"
+          }
+        },
+        {
+          "value": "96.4%",
+          "label": {
+            "en": "unanswerable questions correctly refused",
+            "vi": "câu hỏi không có đáp án được từ chối đúng"
+          }
+        }
+      ],
+      "note": {
+        "en": "My own product idea, built and evaluated during the internship · app name withheld",
+        "vi": "Ý tưởng sản phẩm của tôi, xây dựng và đánh giá trong kỳ thực tập · không nêu tên ứng dụng"
+      },
+      "project": "study-app-mobile",
+      "stack": [
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "Supabase (PostgreSQL + pgvector)",
+        "Edge Functions",
+        "FastAPI",
+        "PyMuPDF",
+        "Gemini"
+      ],
+      "tags": [
+        "ai-engineer",
+        "llm",
+        "rag",
+        "evaluation",
+        "mobile"
       ]
     }
   ],
