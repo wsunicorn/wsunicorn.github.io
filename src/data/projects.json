@@ -803,11 +803,14 @@
       "llm",
       "nlp",
       "evaluation",
-      "data-analyst"
+      "data-analyst",
+      "python-engineer"
     ],
     "stack": [
       "Amazon Bedrock (Nova 2 Lite)",
       "Structured outputs",
+      "AWS Lambda",
+      "Amazon EC2",
       "multilingual-e5",
       "FastAPI",
       "PostgreSQL + pgvector",
@@ -841,17 +844,20 @@
     "cv_bullets": {
       "en": [
         "Built the LLM analysis that names manipulation tactics, quotes the phrases behind them and rates risk from a public policy table, with prompt-injection checks.",
-        "Owned data and evaluation: on 713 held-out real SMS, run once after the configuration was frozen, it caught 111 of 150 scams with 3.7% false alarms."
+        "Owned data and evaluation: on 713 held-out real SMS, run once after the configuration was frozen, it caught 111 of 150 scams with 3.7% false alarms.",
+        "Designed the AWS deployment across two accounts and built the Lambda relay to Amazon Bedrock, limited by caller IP, model, token cap and request size."
       ],
       "vi": [
         "Xây dựng phần phân tích bằng LLM, chỉ ra thủ đoạn thao túng kèm câu trích và tính mức rủi ro theo bảng chính sách công khai, có kiểm tra prompt injection.",
-        "Phụ trách dữ liệu và đánh giá: trên 713 tin SMS thật, chạy một lần sau khi chốt cấu hình, công cụ phát hiện 111/150 tin lừa đảo, báo nhầm 3,7%."
+        "Phụ trách dữ liệu và đánh giá: trên 713 tin SMS thật, chạy một lần sau khi chốt cấu hình, công cụ phát hiện 111/150 tin lừa đảo, báo nhầm 3,7%.",
+        "Thiết kế cách triển khai trên hai tài khoản AWS và viết hàm Lambda trung gian gọi Amazon Bedrock, giới hạn theo IP máy gọi, mô hình, số token và kích thước yêu cầu."
       ]
     },
     "bullets": {
       "en": [
         "Built the analysis module: Amazon Nova returns a structured result with manipulation tactics, the quoted phrase for each, the scam stage and the contact details found; the risk level comes from a public policy table, not from the model.",
         "Added screenshot OCR and prompt-injection checks, tested on 50 adversarial messages written by my teammate.",
+        "Designed the AWS deployment: the server ran on our team account and called Amazon Nova through a Lambda relay I built and deployed on the organisers' sandbox, which accepts only the server's IP, approved models, a token cap and a request-size limit. My teammate wrote the server setup, CI and the Zalo bot.",
         "Re-split the public Vietnamese SMS dataset by near-duplicate groups so no message template sits in both the development and test sets.",
         "Ran the test set once, after freezing the prompt and policy: 111 of 150 scam messages caught (precision 0.888), 14 of 374 normal messages flagged (3.7%), p95 1.87 s, about $0.002 per message, with bootstrap confidence intervals.",
         "Reported where it fails: obfuscated gambling ads were mostly read as unreadable, and agreement between the two labellers on a 60-message pilot was only κ = 0.46."
@@ -859,6 +865,7 @@
       "vi": [
         "Xây dựng phân hệ phân tích: Amazon Nova trả về kết quả có cấu trúc gồm thủ đoạn thao túng, câu trích cho từng thủ đoạn, giai đoạn của kịch bản lừa đảo và thông tin liên hệ trong tin; mức rủi ro tính theo bảng chính sách công khai, không do mô hình quyết định.",
         "Bổ sung nhận dạng chữ trong ảnh chụp màn hình và kiểm tra prompt injection, thử trên 50 tin đối kháng do đồng đội viết.",
+        "Thiết kế cách triển khai trên AWS: máy chủ đặt ở tài khoản của đội, gọi Amazon Nova qua hàm Lambda trung gian tôi viết và triển khai trên tài khoản sandbox của ban tổ chức; hàm chỉ nhận yêu cầu từ IP của máy chủ, đúng mô hình cho phép, có trần số token và giới hạn kích thước. Đồng đội viết phần cài đặt máy chủ, CI và bot Zalo.",
         "Chia lại bộ dữ liệu SMS tiếng Việt công khai theo nhóm tin gần trùng để không mẫu tin nào nằm ở cả tập phát triển và tập kiểm tra.",
         "Chạy tập kiểm tra đúng một lần sau khi chốt prompt và chính sách: phát hiện 111/150 tin lừa đảo (precision 0,888), báo nhầm 14/374 tin bình thường (3,7%), p95 1,87 giây, khoảng 0,002 USD mỗi tin, kèm khoảng tin cậy bootstrap.",
         "Ghi rõ chỗ chưa tốt: quảng cáo cờ bạc viết rối ký tự phần lớn bị coi là không đọc được; độ đồng thuận giữa hai người gắn nhãn trên lô thử 60 tin chỉ đạt κ = 0,46."
@@ -870,8 +877,8 @@
         "vi": "Tin nhắn lừa đảo ở Việt Nam đổi câu chữ nhanh hơn bộ lọc từ khóa, và người nhận hiếm khi biết vì sao một tin là nguy hiểm."
       },
       "approach": {
-        "en": "A message, screenshot or link goes through OCR and link checks, then an LLM returns a structured analysis with the tactics and the exact phrases behind them. A public policy table turns that into a risk level. Reports confirmed by staff become known scam cases, and later messages that share an account number, phone number or link are matched to them. I built the analysis and owned data and evaluation; my teammate built the platform, the AWS deployment and the Zalo bot.",
-        "vi": "Tin nhắn, ảnh chụp hoặc đường link được nhận dạng chữ và kiểm tra link, rồi LLM trả về kết quả phân tích có cấu trúc gồm các thủ đoạn và đúng câu chữ tương ứng. Bảng chính sách công khai chuyển kết quả đó thành mức rủi ro. Báo cáo được nhân viên xác nhận trở thành vụ lừa đảo đã biết; tin sau có cùng số tài khoản, số điện thoại hoặc link sẽ được đối chiếu với vụ đó. Tôi làm phần phân tích và phụ trách dữ liệu, đánh giá; đồng đội làm nền tảng, triển khai AWS và bot Zalo."
+        "en": "A message, screenshot or link goes through OCR and link checks, then an LLM returns a structured analysis with the tactics and the exact phrases behind them. A public policy table turns that into a risk level. Reports confirmed by staff become known scam cases, and later messages that share an account number, phone number or link are matched to them. I built the analysis, owned data and evaluation, and designed the AWS deployment, including the Lambda relay to Amazon Nova; my teammate built the platform, the server setup, CI and the Zalo bot.",
+        "vi": "Tin nhắn, ảnh chụp hoặc đường link được nhận dạng chữ và kiểm tra link, rồi LLM trả về kết quả phân tích có cấu trúc gồm các thủ đoạn và đúng câu chữ tương ứng. Bảng chính sách công khai chuyển kết quả đó thành mức rủi ro. Báo cáo được nhân viên xác nhận trở thành vụ lừa đảo đã biết; tin sau có cùng số tài khoản, số điện thoại hoặc link sẽ được đối chiếu với vụ đó. Tôi làm phần phân tích, phụ trách dữ liệu và đánh giá, thiết kế cách triển khai trên AWS và viết hàm Lambda trung gian gọi Amazon Nova; đồng đội làm nền tảng, cài đặt máy chủ, CI và bot Zalo."
       },
       "evaluation": {
         "en": "The test set is 713 real Vietnamese SMS, one per near-duplicate group, kept apart from all prompt tuning and run once on 1 December 2026. Scores have 1,000-sample bootstrap intervals; F1 on scam messages is 0.807 [0.755, 0.854].",

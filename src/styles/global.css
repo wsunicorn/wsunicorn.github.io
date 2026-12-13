@@ -511,6 +511,8 @@ section.s{padding-block:clamp(96px,12vw,160px)}
 .how .step b{font:400 18px/1.4 var(--f-mono)}
 .how .step h3{font:600 clamp(17px,1.5vw,20px)/1.25 var(--f-head);margin-bottom:4px}
 .how .step p{margin-bottom:8px}
+.how .step .exs{margin:0;font:500 12px/1.6 var(--f-mono);color:var(--acc)}
+.how .exs span+.ex{margin-left:.6ch}.how .exs .ex+.ex{margin-left:1.5ch}
 .how .ex{font:500 12px/1.4 var(--f-mono);color:var(--acc);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
 .how .ex:hover,.how .ex:focus-visible{border-color:var(--acc)}
 @media(max-width:900px){.how{grid-template-columns:1fr}.how .talk{position:static}}

@@ -29,12 +29,13 @@ const latestNotes = notesFor(lang).slice(0, 3);
 const thesis = projects.find(x => x.slug === 'vihallulens')!;
 // Cách tôi làm: mỗi bước có một ví dụ thật
 const stepEx = [
-  { k: 's1', href: p('/projects/vihallulens/'), label: 'ViHalluLens' },
-  { k: 's2', href: p('/projects/synapse-shield/'), label: 'Synapse Shield' },
-  { k: 's3', href: p('/projects/agent-platform-hitl/'), label: projName('agent-platform-hitl') },
-  { k: 's4', href: '#experience', label: `${exp.company}` },
-  { k: 's5', href: p('/projects/sleep-mlops/'), label: projName('sleep-mlops') },
-  { k: 's6', href: p('/projects/viragops/'), label: 'viRAGops' },
+  { k: 's1', ex: [{ href: p('/projects/vihallulens/'), label: 'ViHalluLens' }] },
+  { k: 's2', ex: [{ href: p('/projects/synapse-shield/'), label: 'Synapse Shield' }] },
+  { k: 's3', ex: [{ href: p('/projects/agent-platform-hitl/'), label: projName('agent-platform-hitl') }] },
+  { k: 's4', ex: [{ href: '#experience', label: `${exp.company}` }] },
+  // Synapse: Lân thiết kế triển khai hai tài khoản AWS và viết Lambda trung gian giữ khóa ở máy chủ
+  { k: 's5', ex: [{ href: p('/projects/sleep-mlops/'), label: projName('sleep-mlops') }, { href: p('/projects/synapse-shield/'), label: 'Synapse Shield' }] },
+  { k: 's6', ex: [{ href: p('/projects/viragops/'), label: 'viRAGops' }] },
 ];
 // Học vấn (profile.yaml → education[0])
 const ed = profile.education[0];
@@ -155,7 +156,7 @@ const ed = profile.education[0];
       <div class="how">
         <figure class="talk"><img src="/img/how-i-work.webp" alt={lang === 'vi' ? 'Lân (bản hoạt hình) trình bày heatmap chú ý và biểu đồ kết quả trong phòng seminar' : 'Cartoon Lân presenting an attention heatmap and a results chart in a seminar room'} width="1536" height="1024" loading="lazy"></figure>
         <ol class="steps">{stepEx.map((s, i) => (
-          <li class="step"><b>{String(i + 1).padStart(2, '0')}</b><div><h3>{t(s.k as any)}</h3><p>{t(`${s.k}p` as any)}</p><a class="ex" href={s.href}>{t('example')} · {s.label} <span aria-hidden="true">→</span></a></div></li>
+          <li class="step"><b>{String(i + 1).padStart(2, '0')}</b><div><h3>{t(s.k as any)}</h3><p>{t(`${s.k}p` as any)}</p><p class="exs"><span>{t('example')} ·</span>{s.ex.map((e) => <a class="ex" href={e.href}>{e.label}&nbsp;<span aria-hidden="true">→</span></a>)}</p></div></li>
         ))}</ol>
       </div>
       <div class="skills" id="skills">
