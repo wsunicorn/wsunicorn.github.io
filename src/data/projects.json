@@ -17,7 +17,7 @@
       "end": "2026-12"
     },
     "role": {
-      "en": "Bachelor's thesis · lead of a 2-person team",
+      "en": "Graduation thesis · lead of a 2-person team",
       "vi": "Khóa luận tốt nghiệp · trưởng nhóm 2 người"
     },
     "repo": "https://github.com/wsunicorn/vihallulens",
@@ -438,8 +438,8 @@
     "featured": true,
     "confidential": true,
     "title": {
-      "en": "Page-Grounded AI Study App (iOS & Android)",
-      "vi": "Ứng dụng học tập AI trích dẫn theo trang tài liệu (iOS và Android)"
+      "en": "Page-Grounded AI Study App (Android, iPhone & web)",
+      "vi": "Ứng dụng học tập AI trích dẫn theo trang tài liệu (Android, iPhone và web)"
     },
     "tagline": {
       "en": "Learners upload their own course material; every answer, quiz and grade points back to the exact page — or says it isn't there.",
@@ -776,8 +776,189 @@
     ]
   },
   {
-    "slug": "rag-assistant-bilingual",
+    "slug": "synapse-shield",
     "order": 5,
+    "kind": "competition",
+    "featured": false,
+    "confidential": false,
+    "title": {
+      "en": "Synapse Shield: Scam Message Checker",
+      "vi": "Synapse Shield: kiểm tra tin nhắn lừa đảo"
+    },
+    "tagline": {
+      "en": "Paste a message, a screenshot or a link; it names the manipulation tactics, underlines the phrases behind them and rates the risk. MoMo Tech Contest 2026.",
+      "vi": "Dán tin nhắn, ảnh chụp màn hình hoặc đường link; công cụ chỉ ra thủ đoạn thao túng, gạch chân câu chữ tương ứng và đánh giá mức rủi ro. Bài dự thi MoMo Tech Contest 2026."
+    },
+    "period": {
+      "start": "2026-11",
+      "end": "2026-12"
+    },
+    "role": {
+      "en": "MoMo Tech Contest 2026 · team lead, team of 2",
+      "vi": "MoMo Tech Contest 2026 · trưởng nhóm, đội 2 người"
+    },
+    "repo": null,
+    "tags": [
+      "ai-engineer",
+      "llm",
+      "nlp",
+      "evaluation",
+      "data-analyst"
+    ],
+    "stack": [
+      "Amazon Bedrock (Nova 2 Lite)",
+      "Structured outputs",
+      "multilingual-e5",
+      "FastAPI",
+      "PostgreSQL + pgvector",
+      "Next.js",
+      "Pytest",
+      "Bootstrap CIs"
+    ],
+    "metrics": [
+      {
+        "value": "111/150",
+        "label": {
+          "en": "scam messages caught on 713 held-out real SMS",
+          "vi": "tin lừa đảo được phát hiện trên 713 tin SMS thật chưa dùng khi xây dựng"
+        }
+      },
+      {
+        "value": "3.7%",
+        "label": {
+          "en": "false alarms on normal messages (14 of 374)",
+          "vi": "báo nhầm trên tin bình thường (14/374)"
+        }
+      },
+      {
+        "value": "1.87 s",
+        "label": {
+          "en": "p95 latency, about $0.002 per message",
+          "vi": "độ trễ p95, khoảng 0,002 USD mỗi tin"
+        }
+      }
+    ],
+    "cv_bullets": {
+      "en": [
+        "Built the LLM analysis that names manipulation tactics, quotes the phrases behind them and rates risk from a public policy table, with prompt-injection checks.",
+        "Owned data and evaluation: on 713 held-out real SMS, run once after the configuration was frozen, it caught 111 of 150 scams with 3.7% false alarms."
+      ],
+      "vi": [
+        "Xây dựng phần phân tích bằng LLM, chỉ ra thủ đoạn thao túng kèm câu trích và tính mức rủi ro theo bảng chính sách công khai, có kiểm tra prompt injection.",
+        "Phụ trách dữ liệu và đánh giá: trên 713 tin SMS thật, chạy một lần sau khi chốt cấu hình, công cụ phát hiện 111/150 tin lừa đảo, báo nhầm 3,7%."
+      ]
+    },
+    "bullets": {
+      "en": [
+        "Built the analysis module: Amazon Nova returns a structured result with manipulation tactics, the quoted phrase for each, the scam stage and the contact details found; the risk level comes from a public policy table, not from the model.",
+        "Added screenshot OCR and prompt-injection checks, tested on 50 adversarial messages written by my teammate.",
+        "Re-split the public Vietnamese SMS dataset by near-duplicate groups so no message template sits in both the development and test sets.",
+        "Ran the test set once, after freezing the prompt and policy: 111 of 150 scam messages caught (precision 0.888), 14 of 374 normal messages flagged (3.7%), p95 1.87 s, about $0.002 per message, with bootstrap confidence intervals.",
+        "Reported where it fails: obfuscated gambling ads were mostly read as unreadable, and agreement between the two labellers on a 60-message pilot was only κ = 0.46."
+      ],
+      "vi": [
+        "Xây dựng phân hệ phân tích: Amazon Nova trả về kết quả có cấu trúc gồm thủ đoạn thao túng, câu trích cho từng thủ đoạn, giai đoạn của kịch bản lừa đảo và thông tin liên hệ trong tin; mức rủi ro tính theo bảng chính sách công khai, không do mô hình quyết định.",
+        "Bổ sung nhận dạng chữ trong ảnh chụp màn hình và kiểm tra prompt injection, thử trên 50 tin đối kháng do đồng đội viết.",
+        "Chia lại bộ dữ liệu SMS tiếng Việt công khai theo nhóm tin gần trùng để không mẫu tin nào nằm ở cả tập phát triển và tập kiểm tra.",
+        "Chạy tập kiểm tra đúng một lần sau khi chốt prompt và chính sách: phát hiện 111/150 tin lừa đảo (precision 0,888), báo nhầm 14/374 tin bình thường (3,7%), p95 1,87 giây, khoảng 0,002 USD mỗi tin, kèm khoảng tin cậy bootstrap.",
+        "Ghi rõ chỗ chưa tốt: quảng cáo cờ bạc viết rối ký tự phần lớn bị coi là không đọc được; độ đồng thuận giữa hai người gắn nhãn trên lô thử 60 tin chỉ đạt κ = 0,46."
+      ]
+    },
+    "case": {
+      "problem": {
+        "en": "Scam messages in Vietnam change wording faster than keyword filters can follow, and people rarely learn why a message is dangerous.",
+        "vi": "Tin nhắn lừa đảo ở Việt Nam đổi câu chữ nhanh hơn bộ lọc từ khóa, và người nhận hiếm khi biết vì sao một tin là nguy hiểm."
+      },
+      "approach": {
+        "en": "A message, screenshot or link goes through OCR and link checks, then an LLM returns a structured analysis with the tactics and the exact phrases behind them. A public policy table turns that into a risk level. Reports confirmed by staff become known scam cases, and later messages that share an account number, phone number or link are matched to them. I built the analysis and owned data and evaluation; my teammate built the platform, the AWS deployment and the Zalo bot.",
+        "vi": "Tin nhắn, ảnh chụp hoặc đường link được nhận dạng chữ và kiểm tra link, rồi LLM trả về kết quả phân tích có cấu trúc gồm các thủ đoạn và đúng câu chữ tương ứng. Bảng chính sách công khai chuyển kết quả đó thành mức rủi ro. Báo cáo được nhân viên xác nhận trở thành vụ lừa đảo đã biết; tin sau có cùng số tài khoản, số điện thoại hoặc link sẽ được đối chiếu với vụ đó. Tôi làm phần phân tích và phụ trách dữ liệu, đánh giá; đồng đội làm nền tảng, triển khai AWS và bot Zalo."
+      },
+      "evaluation": {
+        "en": "The test set is 713 real Vietnamese SMS, one per near-duplicate group, kept apart from all prompt tuning and run once on 1 December 2026. Scores have 1,000-sample bootstrap intervals; F1 on scam messages is 0.807 [0.755, 0.854].",
+        "vi": "Tập kiểm tra gồm 713 tin SMS tiếng Việt thật, mỗi nhóm tin gần trùng lấy một tin, tách khỏi mọi lần chỉnh prompt và chạy một lần ngày 01/12/2026. Số liệu có khoảng tin cậy bootstrap 1.000 lần; F1 trên tin lừa đảo là 0,807 [0,755; 0,854]."
+      },
+      "limits": {
+        "en": [
+          "Test labels were not cross-checked by a second labeller, and agreement on the 60-message pilot was low (κ = 0.46).",
+          "The public demo ran until 11 December 2026; the repository is private."
+        ],
+        "vi": [
+          "Nhãn của tập kiểm tra chưa được người thứ hai đối chiếu, và độ đồng thuận ở lô thử 60 tin còn thấp (κ = 0,46).",
+          "Bản chạy công khai hoạt động đến hết 11/12/2026; repo để riêng tư."
+        ]
+      }
+    },
+    "flow": [
+      {
+        "label": {
+          "en": "Input",
+          "vi": "Đầu vào"
+        },
+        "note": {
+          "en": "text · screenshot · link",
+          "vi": "tin nhắn · ảnh · link"
+        }
+      },
+      {
+        "label": {
+          "en": "OCR & link check",
+          "vi": "OCR và kiểm tra link"
+        },
+        "note": {
+          "en": "text from images",
+          "vi": "chữ trong ảnh"
+        }
+      },
+      {
+        "label": {
+          "en": "LLM analysis",
+          "vi": "Phân tích bằng LLM"
+        },
+        "note": {
+          "en": "tactics + quoted phrases",
+          "vi": "thủ đoạn + câu trích"
+        }
+      },
+      {
+        "label": {
+          "en": "Policy table",
+          "vi": "Bảng chính sách"
+        },
+        "note": {
+          "en": "risk level",
+          "vi": "mức rủi ro"
+        }
+      },
+      {
+        "label": {
+          "en": "Known cases",
+          "vi": "Vụ đã xác nhận"
+        },
+        "note": {
+          "en": "match by account, phone or link",
+          "vi": "khớp số tài khoản, số điện thoại hoặc link"
+        }
+      }
+    ],
+    "gallery": [
+      {
+        "src": "/img/projects/synapse-shield/result.webp",
+        "w": 1209,
+        "h": 1284,
+        "alt": {
+          "en": "Synapse Shield result for a sample scam message, with the risk level and underlined phrases",
+          "vi": "Kết quả của Synapse Shield cho một tin lừa đảo mẫu, có mức rủi ro và các câu được gạch chân"
+        },
+        "caption": {
+          "en": "The result screen I built: risk level, scam type, a plain explanation, and each suspicious phrase underlined with its tactic. Sample message.",
+          "vi": "Màn hình kết quả tôi làm: mức rủi ro, kiểu lừa, lời giải thích dễ hiểu, và từng câu đáng ngờ được gạch chân kèm thủ đoạn. Tin mẫu."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "rag-assistant-bilingual",
+    "order": 6,
     "kind": "personal",
     "featured": false,
     "title": {
@@ -846,7 +1027,7 @@
   },
   {
     "slug": "content-agents",
-    "order": 6,
+    "order": 7,
     "kind": "academic",
     "featured": false,
     "title": {
@@ -917,7 +1098,7 @@
   },
   {
     "slug": "medical-vqa-vi",
-    "order": 7,
+    "order": 8,
     "kind": "academic",
     "featured": true,
     "title": {
@@ -993,7 +1174,7 @@
   },
   {
     "slug": "sleep-mlops",
-    "order": 8,
+    "order": 9,
     "kind": "academic",
     "featured": false,
     "title": {
@@ -1070,7 +1251,7 @@
   },
   {
     "slug": "vehicle-counting",
-    "order": 9,
+    "order": 10,
     "kind": "academic",
     "featured": true,
     "title": {
@@ -1147,7 +1328,7 @@
   },
   {
     "slug": "rl-trading",
-    "order": 10,
+    "order": 11,
     "kind": "academic",
     "featured": false,
     "title": {
@@ -1223,7 +1404,7 @@
   },
   {
     "slug": "food-recsys",
-    "order": 11,
+    "order": 12,
     "kind": "academic",
     "featured": false,
     "title": {

@@ -28,8 +28,8 @@
     "goatcounter": "wsunicorn"
   },
   "availability": {
-    "en": "AI intern at TMA Solutions and InspireUI until Dec 2026 · open to full-time AI/ML roles from Dec 2026",
-    "vi": "Đang thực tập AI tại TMA Solutions và InspireUI đến 12/2026 · sẵn sàng làm việc toàn thời gian vị trí AI/ML từ 12/2026"
+    "en": "Completed AI internships at TMA Solutions and InspireUI (Sep–Dec 2026) · available for full-time AI/ML roles from Jan 2027",
+    "vi": "Đã hoàn thành thực tập AI tại TMA Solutions và InspireUI (09–12/2026) · có thể làm việc toàn thời gian vị trí AI/ML từ 01/2027"
   },
   "education": [
     {
@@ -38,8 +38,8 @@
         "vi": "Trường Đại học Công nghiệp TP. Hồ Chí Minh (IUH)"
       },
       "degree": {
-        "en": "Bachelor of Data Science",
-        "vi": "Cử nhân Khoa học Dữ liệu"
+        "en": "Engineer in Data Science",
+        "vi": "Kỹ sư Khoa học Dữ liệu"
       },
       "start": "2022-09",
       "end": "2027-03",
@@ -98,7 +98,7 @@
         "vi": "TP. Hồ Chí Minh"
       },
       "start": "2026-09",
-      "end": "present",
+      "end": "2026-12",
       "summary": {
         "en": "LLM + RAG pipeline that drafts structured therapy exercises for an early-intervention app (internal PoC); I owned the knowledge base, retrieval, schema and validation.",
         "vi": "Hệ thống LLM kết hợp RAG tạo bản nháp bài tập có cấu trúc cho một ứng dụng can thiệp sớm (thử nghiệm nội bộ); tôi phụ trách kho tri thức, truy xuất, cấu trúc dữ liệu và kiểm tra đầu ra."
@@ -177,7 +177,7 @@
         "vi": "TP. Hồ Chí Minh"
       },
       "start": "2026-09",
-      "end": "present",
+      "end": "2026-12",
       "summary": {
         "en": "An AI study app that answers only from the learner's own documents, with every answer citing its page; I designed and built it end to end.",
         "vi": "Ứng dụng học tập dùng AI, chỉ trả lời dựa trên tài liệu của người học và luôn ghi rõ trang nguồn; tôi thiết kế và xây dựng toàn bộ."
